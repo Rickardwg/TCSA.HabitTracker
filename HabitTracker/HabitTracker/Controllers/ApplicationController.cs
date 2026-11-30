@@ -41,6 +41,8 @@ internal class ApplicationController(HabitTrackingService service, ConsoleView v
             IReadOnlyList<Habit> habits = _service.GetAllHabits();
 
             _view.DisplayHabits(habits, statusMessage);
+            statusMessage = null;
+
             HabitMenuAction action = _view.ShowHabitMenu();
 
             switch (action)
