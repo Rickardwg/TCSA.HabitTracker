@@ -35,4 +35,47 @@ internal class HabitRepository(string connectionString) : IHabitRepository
 
         return habits;
     }
+
+    public bool ExistsByName(string name)
+    {
+        using var connection = new SqliteConnection(_connectionString);
+        connection.Open();
+
+        connection.CreateCollation("HABIT_NAME", (left, right) =>
+            StringComparer.OrdinalIgnoreCase.Compare(left?.Trim(), right?.Trim()));
+
+        using SqliteCommand command = connection.CreateCommand();
+        command.CommandText =
+            """
+            SELECT EXISTS
+            (
+                SELECT 1
+                FROM Habits
+                WHERE Name = $name COLLATE HABIT_NAME
+            );
+            """;
+
+        command.Parameters.AddWithValue("$name", name);
+
+        return (long)command.ExecuteScalar()! == 1;
+    }
+
+    public void Add(Habit habit)
+    {
+        using var connection = new SqliteConnection(_connectionString);
+        connection.Open();
+
+        using SqliteCommand command = connection.CreateCommand();
+        command.CommandText =
+            """
+            INSERT INTO
+            Habits (Name, Unit)
+            VALUES ($name, $unit)
+            """;
+
+        command.Parameters.AddWithValue("$name", habit.Name);
+        command.Parameters.AddWithValue("$unit", habit.Unit);
+
+        command.ExecuteNonQuery();
+    }
 }
