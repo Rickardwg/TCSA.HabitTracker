@@ -1,4 +1,6 @@
+using HabitTracker.DTOs;
 using HabitTracker.Models;
+using HabitTracker.Results;
 using HabitTracker.Services;
 using HabitTracker.Views;
 
@@ -32,16 +34,28 @@ internal class ApplicationController(HabitTrackingService service, ConsoleView v
 
     private void ManageHabits()
     {
+        string? statusMessage = null;
+
         while (true)
         {
             IReadOnlyList<Habit> habits = _service.GetAllHabits();
 
-            _view.DisplayHabits(habits);
+            _view.DisplayHabits(habits, statusMessage);
             HabitMenuAction action = _view.ShowHabitMenu();
 
             switch (action)
             {
                 case HabitMenuAction.Create:
+                    HabitInput? input = _view.ShowHabitForm();
+
+                    if (input is null)
+                    {
+                        break;
+                    }
+
+                    CreateHabitResult result = _service.CreateHabit(input);
+                    statusMessage = _view.GetCreateHabitErrorMessage(result);
+
                     break;
 
                 case HabitMenuAction.Edit:
