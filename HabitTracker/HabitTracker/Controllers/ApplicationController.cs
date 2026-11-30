@@ -48,7 +48,7 @@ internal class ApplicationController(HabitTrackingService service, ConsoleView v
             switch (action)
             {
                 case HabitMenuAction.Create:
-                    HabitInput? input = _view.ShowHabitForm();
+                    HabitInput? input = _view.ShowCreateHabitForm();
 
                     if (input is null)
                     {

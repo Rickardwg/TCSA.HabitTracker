@@ -66,7 +66,7 @@ internal class ConsoleView
         }
     }
 
-    public HabitInput? ShowHabitForm()
+    public HabitInput? ShowCreateHabitForm()
     {
         AnsiConsole.MarkupLine("[bold cyan]Add habit[/]");
         AnsiConsole.MarkupLine("[grey]Leave either field blank to cancel.[/]");
