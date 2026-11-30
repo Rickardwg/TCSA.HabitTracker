@@ -1,5 +1,6 @@
 using HabitTracker.DTOs;
 using HabitTracker.Models;
+using HabitTracker.Results;
 using Spectre.Console;
 
 namespace HabitTracker.Views;
@@ -90,5 +91,14 @@ internal class ConsoleView
         }
 
         return new HabitInput(name.Trim(), unit.Trim());
+    }
+
+    public string? GetCreateHabitErrorMessage(CreateHabitResult result)
+    {
+        return result switch
+        {
+            HabitCreated => null,
+            DuplicateHabitName duplicate => $"Habit {duplicate.Name} already exists."
+        };
     }
 }
