@@ -12,6 +12,8 @@ internal class DatabaseInitializer(string connectionString)
         using var connection = new SqliteConnection(_connectionString);
         connection.Open();
 
+        HabitNameCollation.Register(connection);
+
         using SqliteTransaction transaction = connection.BeginTransaction();
         using SqliteCommand command = connection.CreateCommand();
 
@@ -41,7 +43,8 @@ internal class DatabaseInitializer(string connectionString)
             (
                 Id INTEGER PRIMARY KEY,
                 Name TEXT NOT NULL,
-                Unit TEXT NOT NULL
+                Unit TEXT NOT NULL,
+                CONSTRAINT UX_Habits_Name UNIQUE (Name COLLATE HABIT_NAME)
             );
             """;
         command.ExecuteNonQuery();

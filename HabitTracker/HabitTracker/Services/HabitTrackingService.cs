@@ -16,13 +16,12 @@ internal class HabitTrackingService(IHabitRepository habitRepository)
 
     public CreateHabitResult CreateHabit(HabitInput input)
     {
-        if (_habitRepository.ExistsByName(input.Name))
+        var habit = new Habit { Name = input.Name, Unit = input.Unit };
+
+        if (!_habitRepository.Add(habit))
         {
             return new DuplicateHabitName(input.Name);
         }
-
-        var habit = new Habit { Name = input.Name, Unit = input.Unit };
-        _habitRepository.Add(habit);
 
         return new HabitCreated();
     }
