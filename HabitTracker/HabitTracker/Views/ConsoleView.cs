@@ -1,4 +1,6 @@
+using HabitTracker.DTOs;
 using HabitTracker.Models;
+using HabitTracker.Results;
 using Spectre.Console;
 
 namespace HabitTracker.Views;
@@ -62,5 +64,41 @@ internal class ConsoleView
         {
             AnsiConsole.WriteLine(statusMessage);
         }
+    }
+
+    public HabitInput? ShowCreateHabitForm()
+    {
+        AnsiConsole.MarkupLine("[bold cyan]Add habit[/]");
+        AnsiConsole.MarkupLine("[grey]Leave either field blank to cancel.[/]");
+        AnsiConsole.WriteLine();
+
+        string name = AnsiConsole.Prompt(new TextPrompt<string>("[bold cyan]Name:[/]")
+        .PromptStyle(new Style(Color.Cyan, decoration: Decoration.Bold))
+        .AllowEmpty());
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return null;
+        }
+
+        string unit = AnsiConsole.Prompt(new TextPrompt<string>("[bold cyan]Unit:[/]")
+        .PromptStyle(new Style(Color.Cyan, decoration: Decoration.Bold))
+        .AllowEmpty());
+
+        if (string.IsNullOrWhiteSpace(unit))
+        {
+            return null;
+        }
+
+        return new HabitInput(name.Trim(), unit.Trim());
+    }
+
+    public string? GetCreateHabitErrorMessage(CreateHabitResult result)
+    {
+        return result switch
+        {
+            HabitCreated => null,
+            DuplicateHabitName duplicate => $"Habit {duplicate.Name} already exists."
+        };
     }
 }
