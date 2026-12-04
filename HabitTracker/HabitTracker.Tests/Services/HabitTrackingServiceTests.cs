@@ -33,7 +33,12 @@ public class HabitTrackingServiceTests
 
         CreateHabitResult result = service.CreateHabit(input);
 
-        DuplicateHabitName duplicate = Assert.IsType<DuplicateHabitName>(result);
+        DuplicateHabitName? duplicate = result switch
+        {
+            DuplicateHabitName d => d,
+            _ => null
+        };
+        Assert.NotNull(duplicate);
         Assert.Equal("reading", duplicate.Name);
         Habit habit = Assert.Single(repository.GetAll());
         Assert.Equal("Reading", habit.Name);
