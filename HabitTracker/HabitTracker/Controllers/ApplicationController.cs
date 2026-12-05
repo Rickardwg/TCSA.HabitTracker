@@ -3,6 +3,7 @@ using HabitTracker.Models;
 using HabitTracker.Results;
 using HabitTracker.Services;
 using HabitTracker.Views;
+using HabitTracker.Views.MenuActions;
 
 namespace HabitTracker.Controllers;
 

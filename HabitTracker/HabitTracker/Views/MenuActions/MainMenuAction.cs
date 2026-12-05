@@ -1,4 +1,4 @@
-namespace HabitTracker.Views;
+namespace HabitTracker.Views.MenuActions;
 
 internal enum MainMenuAction
 {

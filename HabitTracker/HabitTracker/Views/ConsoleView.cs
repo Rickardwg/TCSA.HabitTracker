@@ -1,6 +1,7 @@
 using HabitTracker.DTOs;
 using HabitTracker.Models;
 using HabitTracker.Results;
+using HabitTracker.Views.MenuActions;
 using Spectre.Console;
 
 namespace HabitTracker.Views;
@@ -40,6 +41,8 @@ internal class ConsoleView
                 _ => throw new InvalidOperationException("Unexpected menu choice.")
             }));
     }
+
+    //public 
 
     public void DisplayHabits(IReadOnlyList<Habit> habits, string? statusMessage = null)
     {
