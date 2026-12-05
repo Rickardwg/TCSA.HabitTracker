@@ -93,6 +93,8 @@ internal class ConsoleView
         return new HabitInput(name.Trim(), unit.Trim());
     }
 
+
+
     public string? GetCreateHabitErrorMessage(CreateHabitResult result)
     {
         return result switch
