@@ -9,6 +9,7 @@ var databaseInitializer = new DatabaseInitializer(connectionString);
 databaseInitializer.Initialize();
 
 IHabitRepository habitRepository = new HabitRepository(connectionString);
+IHabitLogRepository habitLogRepository = new HabitLogRepository(connectionString);
 var service = new HabitTrackingService(habitRepository);
 var view = new ConsoleView();
 var controller = new ApplicationController(service, view);

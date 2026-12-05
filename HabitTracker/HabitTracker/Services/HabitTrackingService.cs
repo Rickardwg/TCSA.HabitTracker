@@ -5,9 +5,10 @@ using HabitTracker.Results;
 
 namespace HabitTracker.Services;
 
-internal class HabitTrackingService(IHabitRepository habitRepository)
+internal class HabitTrackingService(IHabitRepository habitRepository, IHabitLogRepository habitLogRepository)
 {
     private readonly IHabitRepository _habitRepository = habitRepository;
+    private readonly IHabitLogRepository _habitLogRepository = habitLogRepository;
 
     public IReadOnlyList<Habit> GetAllHabits()
     {
