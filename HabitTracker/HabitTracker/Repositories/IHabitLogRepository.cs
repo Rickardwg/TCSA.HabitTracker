@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using HabitTracker.Models;
 
-namespace HabitTracker.Repositories
+namespace HabitTracker.Repositories;
+
+internal interface IHabitLogRepository
 {
-    internal class IHabitLogRepository
-    {
-    }
+    public IReadOnlyList<HabitLog> GetByHabit(int habitId);
+
+    public bool Add(HabitLog log);
 }
